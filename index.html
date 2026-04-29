@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminae — Glow Deeper Than the Surface</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: #F5F2EC;
+      color: #2C2C2C;
+      line-height: 1.7;
+    }
+
+    /* ── COLOURS ── */
+    :root {
+      --sage:        #4A6741;
+      --sage-light:  #8FAD88;
+      --sage-pale:   #D6E4D3;
+      --gold:        #C9A96E;
+      --gold-light:  #E8D5B0;
+      --off-white:   #F5F2EC;
+      --blush:       #E8D5CC;
+      --blush-deep:  #D4B5A8;
+      --dark:        #2C2C2C;
+      --mid:         #5A5A5A;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4, .cinzel { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 400; line-height: 1.2; }
+    h2 { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 400; }
+    h3 { font-size: 1.1rem; font-weight: 500; }
+    p  { font-size: 1rem; color: var(--mid); }
+    .gold-italic { font-family: 'Lora', serif; font-style: italic; color: var(--gold); }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .text-center { text-align: center; }
+    .section { padding: 90px 0; }
+    .section-sm { padding: 60px 0; }
+    .tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--gold);
+      margin: 18px auto;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 34px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+    }
+    .btn-sage:hover { background: #3a5232; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sage);
+      border: 1.5px solid var(--sage);
+    }
+    .btn-outline:hover { background: var(--sage); color: #fff; }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: #b8924f; transform: translateY(-1px); }
+
+    /* ════════════════════════════════════════
+       NAVIGATION
+    ════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(245,242,236,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(74,103,65,0.12);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.2em;
+      color: var(--sage);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta { display: flex; align-items: center; gap: 14px; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 1.5px; background: var(--sage); display: block; }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 70px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(201,169,110,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(74,103,65,0.07) 0%, transparent 50%),
+        var(--off-white);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .hero-text .tag { font-size: 0.7rem; }
+    .hero-text h1 { color: var(--dark); margin-bottom: 20px; }
+    .hero-text h1 em { font-style: normal; color: var(--sage); }
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--mid);
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-circle {
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-pale) 0%, var(--blush) 50%, var(--gold-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px;
+    }
+    .hero-circle-symbol {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .hero-circle h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--sage);
+      margin-bottom: 8px;
+      letter-spacing: 0.1em;
+    }
+    .hero-circle p {
+      font-size: 0.88rem;
+      color: var(--mid);
+      font-style: italic;
+    }
+
+    /* ════════════════════════════════════════
+       FOUR PILLARS BAR
+    ════════════════════════════════════════ */
+    .pillars {
+      background: var(--sage);
+      padding: 0;
+    }
+    .pillars-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .pillar-item:last-child { border-right: none; }
+    .pillar-item:hover { background: rgba(255,255,255,0.08); }
+    .pillar-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .pillar-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+    .pillar-sub {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ════════════════════════════════════════
+       PHILOSOPHY / ABOUT TEASER
+    ════════════════════════════════════════ */
+    .philosophy { background: var(--off-white); }
+    .philosophy-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .philosophy-text .tag { text-align: left; }
+    .philosophy-text h2 { margin-bottom: 20px; color: var(--dark); }
+    .philosophy-text p { margin-bottom: 16px; }
+    .philosophy-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      margin: 28px 0;
+      font-style: italic;
+      color: var(--sage);
+      font-size: 1.05rem;
+    }
+    .philosophy-cards { display: flex; flex-direction: column; gap: 16px; }
+    .phil-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 22px 24px;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .phil-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+    .phil-card p { font-size: 0.88rem; }
+
+    /* ════════════════════════════════════════
+       SERVICES GRID
+    ════════════════════════════════════════ */
+    .services { background: var(--blush); }
+    .services-header { text-align: center; margin-bottom: 52px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--off-white);
+      border-radius: 4px;
+      padding: 34px 28px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(74,103,65,0.1);
+    }
+    .service-icon { font-size: 2rem; margin-bottom: 14px; }
+    .service-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.85rem; }
+    .service-card .price-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    /* ════════════════════════════════════════
+       HIGH PRIESTESS SPOTLIGHT
+    ════════════════════════════════════════ */
+    .high-priestess {
+      background: linear-gradient(135deg, var(--sage) 0%, #3a5232 100%);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    .high-priestess::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(201,169,110,0.08);
+    }
+    .high-priestess::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hp-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hp-text .tag { color: var(--gold-light); }
+    .hp-text h2 { color: #fff; margin-bottom: 16px; }
+    .hp-text .gold-italic { font-size: 1.1rem; margin-bottom: 20px; display: block; }
+    .hp-text p { color: rgba(255,255,255,0.8); margin-bottom: 14px; }
+    .hp-text .btn-gold { margin-top: 10px; }
+    .hp-months {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hp-month {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      padding: 18px 22px;
+    }
+    .hp-month h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+    .hp-month p { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+    .hp-price {
+      margin-top: 20px;
+      background: rgba(201,169,110,0.15);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 18px 22px;
+      text-align: center;
+    }
+    .hp-price .amount {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+    .hp-price .period { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+
+    /* ════════════════════════════════════════
+       ORACLE OF THE DAY
+    ════════════════════════════════════════ */
+    .oracle { background: var(--off-white); }
+    .oracle-inner { text-align: center; max-width: 680px; margin: 0 auto; }
+    .oracle-card {
+      background: linear-gradient(135deg, var(--sage-pale), var(--blush));
+      border-radius: 6px;
+      padding: 52px 48px;
+      margin-top: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .oracle-card::before {
+      content: '✦';
+      position: absolute;
+      top: 16px; left: 24px;
+      font-size: 1rem;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+    .oracle-card::after {
+      content: '✦';
+      position: absolute;
+      bottom: 16px; right: 24px;
+      font-size: 1rem;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+    .oracle-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .oracle-message {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .oracle-sign {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--sage);
+    }
+    .oracle-lock {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--mid);
+    }
+
+    /* ════════════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════════════ */
+    .testimonials { background: #fff; }
+    .testimonials-header { text-align: center; margin-bottom: 48px; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--off-white);
+      border-radius: 4px;
+      padding: 30px 26px;
+      position: relative;
+    }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 14px; }
+    .testi-text {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--mid);
+      margin-bottom: 20px;
+      line-height: 1.75;
+    }
+    .testi-author {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+    }
+    .testi-detail { font-size: 0.78rem; color: var(--blush-deep); font-style: italic; }
+
+    /* ════════════════════════════════════════
+       EMAIL CAPTURE
+    ════════════════════════════════════════ */
+    .email-capture { background: var(--sage-pale); }
+    .email-inner { text-align: center; max-width: 560px; margin: 0 auto; }
+    .email-inner h2 { margin-bottom: 12px; }
+    .email-inner p { margin-bottom: 30px; }
+    .email-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .email-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border: 1.5px solid rgba(74,103,65,0.25);
+      border-radius: 2px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-form input:focus { border-color: var(--sage); }
+    .email-form input::placeholder { color: #aaa; }
+    .email-note { font-size: 0.78rem; margin-top: 12px; font-style: italic; }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 0 30px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.55); }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ════════════════════════════════════════
+       MOBILE
+    ════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .philosophy-inner,
+      .hp-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pillars-inner { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta .btn { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .email-form { flex-direction: column; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ NAVIGATION ════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">LUMIN<span>AE</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#journey">The Journey</a></li>
+        <li><a href="#oracle">Oracle</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#waitlist" class="btn btn-sage">Join the Waitlist</a>
+      </div>
+      <div class="nav-hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="tag">✦ &nbsp; Welcome to Luminae</span>
+        <h1>Glow Deeper<br/>Than the <em>Surface</em></h1>
+        <p class="hero-tagline">Beauty, spirit and soul — unified.</p>
+        <p class="hero-sub">
+          A sacred space where your skincare ritual meets spiritual wisdom,
+          your body nourishes from within, and your soul finds its light again.
+          This is wellness the way it was always meant to feel.
+        </p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-sage">Explore Services</a>
+          <a href="#journey" class="btn btn-outline">The Journey →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-circle">
+          <div class="hero-circle-symbol">🌿</div>
+          <h3>Luminae</h3>
+          <p class="gold-italic">Where your light begins</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOUR PILLARS BAR ════════ -->
+  <div class="pillars">
+    <div class="pillars-inner">
+      <div class="pillar-item">
+        <div class="pillar-icon">🔮</div>
+        <div class="pillar-label">Spirit</div>
+        <div class="pillar-sub">Oracle · Astrology · Ritual</div>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-icon">✨</div>
+        <div class="pillar-label">Skin</div>
+        <div class="pillar-sub">Skincare · Beauty · Glow</div>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-icon">🌿</div>
+        <div class="pillar-label">Health</div>
+        <div class="pillar-sub">Nutrition · Detox · Recipes</div>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-icon">🧘</div>
+        <div class="pillar-label">Wellness</div>
+        <div class="pillar-sub">Meditation · Movement · Rest</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PHILOSOPHY ════════ -->
+  <section class="section philosophy" id="about">
+    <div class="container">
+      <div class="philosophy-inner">
+        <div class="philosophy-text">
+          <span class="tag">✦ &nbsp; Our Philosophy</span>
+          <h2>You are not broken.<br/>You are becoming.</h2>
+          <div class="divider" style="margin-left:0;"></div>
+          <p>
+            Luminae was born from a simple truth: that your skin reflects your spirit,
+            your body speaks your stress, and real beauty radiates from a life lived in alignment.
+          </p>
+          <blockquote class="philosophy-quote">
+            "We don't believe in quick fixes. We believe in deep knowing —
+            of your body, your energy, and your sacred rhythms."
+          </blockquote>
+          <p>
+            Here, ancient wisdom meets modern wellness. Everything is connected.
+            Everything is intentional. And everything is designed with one person in mind — you.
+          </p>
+          <a href="#" class="btn btn-outline" style="margin-top:24px;">Our Story</a>
+        </div>
+        <div class="philosophy-cards">
+          <div class="phil-card">
+            <h4>🌙 You are cyclical, not constant</h4>
+            <p>Your energy, skin and needs shift with the moon, the seasons and your cycle. We honour that.</p>
+          </div>
+          <div class="phil-card">
+            <h4>🌿 Beauty begins within</h4>
+            <p>What you eat, how you breathe, what you release — these shape your glow far more than any product.</p>
+          </div>
+          <div class="phil-card">
+            <h4>✨ Ritual is medicine</h4>
+            <p>Turning your daily routine into a sacred practice is one of the most powerful things you can do for yourself.</p>
+          </div>
+          <div class="phil-card">
+            <h4>🔮 Personalization is everything</h4>
+            <p>No two women are the same. Your birth chart, your element, your skin — your path is uniquely yours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SERVICES GRID ════════ -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <span class="tag">✦ &nbsp; What We Offer</span>
+        <h2>A Sanctuary of Services</h2>
+        <div class="divider"></div>
+        <p style="max-width:520px;margin:0 auto;">
+          Each offering is crafted to nourish one of your four sacred pillars.
+          Choose what calls to you today.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🔮</div>
+          <h3>Oracle Guidance</h3>
+          <p>Daily oracle messages, moon rituals, chakra guides and manifestation work to keep your spirit aligned.</p>
+          <span class="price-tag">From $9</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⭐</div>
+          <h3>Astrology Readings</h3>
+          <p>Personalized birth chart analysis for beauty and wellness, moon calendars and sign-based guidance.</p>
+          <span class="price-tag">From $47</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Skincare Rituals</h3>
+          <p>Elemental skin typing, personalized routines, ingredient guides and DIY clean beauty recipes.</p>
+          <span class="price-tag">From $15</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🥗</div>
+          <h3>Nutrition & Detox</h3>
+          <p>Anti-inflammatory recipes, moon phase eating, detox programs and hormone-balancing meal plans.</p>
+          <span class="price-tag">From $25</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧘</div>
+          <h3>Meditation & Movement</h3>
+          <p>Guided meditations, chakra yoga flows, breathwork sessions and cycle-syncing movement guides.</p>
+          <span class="price-tag">From $12</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌬️</div>
+          <h3>Stress & Burnout Recovery</h3>
+          <p>Nervous system resets, EFT tapping, cortisol balancing and gentle programs to bring you back to yourself.</p>
+          <span class="price-tag">From $35</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a href="#" class="btn btn-sage">View All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ HIGH PRIESTESS SPOTLIGHT ════════ -->
+  <section class="section high-priestess" id="journey">
+    <div class="container">
+      <div class="hp-inner">
+        <div class="hp-text">
+          <span class="tag">✦ &nbsp; The Flagship Experience</span>
+          <h2>The High Priestess Journey</h2>
+          <span class="gold-italic">A 3-month personal transformation</span>
+          <p>
+            This is not a course. This is not a subscription.
+            This is a complete, guided transformation of your spirit, skin, body and mind —
+            built entirely around you.
+          </p>
+          <p>
+            You'll receive a personalized roadmap, weekly guidance, full access to every pillar,
+            and a community of women walking the same path alongside you.
+          </p>
+          <p style="color:rgba(255,255,255,0.65);font-style:italic;font-size:0.9rem;">
+            "This works if you work it. We give you the map. You walk the path."
+          </p>
+          <a href="#" class="btn btn-gold" style="margin-top:24px;">Apply for the Journey →</a>
+        </div>
+        <div>
+          <div class="hp-months">
+            <div class="hp-month">
+              <h4>Month 1 — Awareness & Reset</h4>
+              <p>Understand where you are. Lay the foundation. Begin the rituals that will change everything.</p>
+            </div>
+            <div class="hp-month">
+              <h4>Month 2 — Release & Rebuild</h4>
+              <p>Go deeper. Shed what no longer serves. Build the practices that truly sustain you.</p>
+            </div>
+            <div class="hp-month">
+              <h4>Month 3 — Integrate & Elevate</h4>
+              <p>Bring it all together. Lock in your new life. Celebrate how far you have come.</p>
+            </div>
+          </div>
+          <div class="hp-price">
+            <div class="amount">$297</div>
+            <div class="period">Full 3-month transformation package · Limited places</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ ORACLE OF THE DAY ════════ -->
+  <section class="section oracle" id="oracle">
+    <div class="container">
+      <div class="oracle-inner">
+        <span class="tag">✦ &nbsp; Oracle of the Day</span>
+        <h2>Your Daily Message</h2>
+        <div class="divider"></div>
+        <p>A moment of stillness, a word of wisdom. Every morning, Luminae speaks to where you are.</p>
+        <div class="oracle-card">
+          <div class="oracle-date">Wednesday · New Moon in Taurus</div>
+          <p class="oracle-message">
+            "The seeds you plant in stillness are the ones that grow into forests.
+            Today is not a day for rushing. It is a day for rooting.
+            Trust the quiet work happening beneath the surface of your life."
+          </p>
+          <div class="oracle-sign">— Luminae Oracle</div>
+        </div>
+        <p class="oracle-lock">
+          Members receive a personalized daily oracle tied to their birth chart and current energy.
+          <a href="#waitlist" style="color:var(--sage);"> Join to access yours →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ TESTIMONIALS ════════ -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="tag">✦ &nbsp; Voices from the Circle</span>
+        <h2>What the Journey Feels Like</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I came here for better skin. I stayed because I finally started to understand myself. Luminae changed how I see my whole life, not just my routine."</p>
+          <div class="testi-author">Sofia M.</div>
+          <div class="testi-detail">High Priestess Journey · Athens</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The oracle guidance alone is worth everything. I read it every morning and it always says exactly what I needed to hear. It feels like magic but it's just wisdom."</p>
+          <div class="testi-author">Eleni K.</div>
+          <div class="testi-detail">Oracle & Astrology Services · Thessaloniki</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I was completely burned out when I found Luminae. Three months later I have energy, clear skin, and for the first time in years I actually feel like myself again."</p>
+          <div class="testi-author">Maria P.</div>
+          <div class="testi-detail">Burnout Recovery Program · London</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ EMAIL CAPTURE / WAITLIST ════════ -->
+  <section class="section-sm email-capture" id="waitlist">
+    <div class="container">
+      <div class="email-inner">
+        <span class="tag">✦ &nbsp; Be First</span>
+        <h2>Join the Waitlist</h2>
+        <div class="divider"></div>
+        <p>
+          Luminae is opening its doors soon. Join the waitlist to receive early access,
+          a founding member gift, and the first Oracle guidance of the day — delivered to you personally.
+        </p>
+        <form class="email-form" onsubmit="return false;">
+          <input type="email" placeholder="Your email address" />
+          <button type="submit" class="btn btn-sage">Join Now</button>
+        </form>
+        <p class="oracle-lock email-note" style="color:var(--mid);">
+          No spam. Only sacred things. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="font-size:1.3rem;">LUMIN<span>AE</span></a>
+          <p>
+            A sacred space where beauty, spirit and soul meet.
+            Glow deeper than the surface.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Oracle Guidance</a></li>
+            <li><a href="#">Astrology</a></li>
+            <li><a href="#">Skincare</a></li>
+            <li><a href="#">Nutrition</a></li>
+            <li><a href="#">Meditation</a></li>
+            <li><a href="#">Burnout Recovery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">About Luminae</a></li>
+            <li><a href="#">The High Priestess Journey</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Luminae. All rights reserved.</span>
+        <span class="gold-italic" style="font-size:0.82rem;">Glow deeper than the surface.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
